@@ -3,13 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import cv2
-import mediapipe as mp
 import numpy as np
 import tensorflow as tf
 
 from posture_ai.config import AppConfig
 from posture_ai.features import landmark_vector
 from posture_ai.feedback import label_final_results
+from posture_ai.mp_compat import get_pose_module
 from posture_ai.speech import SpeechEngine
 from posture_ai.vision import process_frame
 
@@ -26,7 +26,7 @@ def run_live_prediction(config: AppConfig) -> None:
     if not cap.isOpened():
         raise RuntimeError(f"Could not open camera index {config.camera_index}")
 
-    mp_pose = mp.solutions.pose
+    mp_pose = get_pose_module()
     tts = SpeechEngine()
     last_message: str | None = None
 

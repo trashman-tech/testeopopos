@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import cv2
-import mediapipe as mp
 
-mp_drawing = mp.solutions.drawing_utils
+from posture_ai.mp_compat import get_drawing_utils
+
+mp_drawing = get_drawing_utils()
 
 
 def process_frame(frame, pose, mp_pose):

@@ -4,7 +4,7 @@ Sistema de análisis de postura en tiempo real para ejercicios (principalmente s
 
 ## Estado del proyecto
 
-Este repositorio fue modernizado para Python **3.12+** con una arquitectura más mantenible:
+Este repositorio fue modernizado para Python **3.10+** con una arquitectura más mantenible:
 
 - Código principal movido a paquete `src/posture_ai`.
 - Punto de entrada CLI (`posture-ai`).
@@ -72,16 +72,17 @@ pip install -e .
 python main.py --model Model_v3.keras --camera-index 0
 ```
 
-### Opción B: CLI por módulo
+### Opción B: CLI por módulo (requiere instalar el paquete editable)
 
 ```bash
+pip install -e .
 python -m posture_ai.cli --model Model_v3.keras --camera-index 0
 ```
 
 Si instalaste con `pip install -e .`:
 
 ```bash
-posture-ai --model Model_v3.keras --camera-index 0
+posture-ai --model Model_v3.keras --camera-index 0  # disponible tras `pip install -e .`
 ```
 
 ### Opción C: Script legacy compatible
@@ -138,7 +139,7 @@ Parámetros:
 3. Crea y activa entorno virtual.
 4. Instala dependencias.
 5. Verifica que exista `Model_v3.keras` en la raíz (o usa `--model` con otra ruta).
-6. Ejecuta `python main.py --model Model_v3.keras --camera-index 0`.
+6. Ejecuta `python main.py --model Model_v3.keras --camera-index 0` (sin instalar paquete).
 7. Presiona `q` para cerrar.
 
 ---
@@ -169,3 +170,9 @@ python main.py --model Model_v3.keras --camera-index 0
 
 - Si falla por modelo inexistente:
   - Verifica que `Model_v3.keras` esté en la raíz del proyecto o pasa ruta explícita con `--model`.
+
+
+- Si aparece `AttributeError: module "mediapipe" has no attribute "solutions"`:
+  - El proyecto ya incluye compatibilidad para layouts nuevos de MediaPipe.
+  - Asegúrate de tener la versión actual: `pip install --upgrade mediapipe`
+  - Luego ejecuta nuevamente `python main.py --model Model_v3.keras --camera-index 0`.

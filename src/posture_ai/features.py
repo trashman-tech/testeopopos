@@ -3,9 +3,12 @@ from __future__ import annotations
 import math
 from typing import Iterable
 
-import mediapipe as mp
 import numpy as np
 from numpy.typing import NDArray
+
+from posture_ai.mp_compat import get_pose_module
+
+mp_pose = get_pose_module()
 
 LANDMARKS_NECESARIOS: tuple[str, ...] = (
     "LEFT_SHOULDER",
@@ -40,7 +43,7 @@ def _build_points(results: object) -> dict[str, NDArray[np.float64]]:
     landmark_list = results.pose_landmarks.landmark
     points: dict[str, NDArray[np.float64]] = {}
 
-    for landmark in mp.solutions.pose.PoseLandmark:
+    for landmark in mp_pose.PoseLandmark:
         ref = landmark_list[landmark.value]
         points[landmark.name] = np.array([ref.x, ref.y, ref.z], dtype=np.float64)
 
@@ -93,11 +96,10 @@ def landmark_vector(results: object) -> NDArray[np.float64] | None:
         return None
 
     landmark_list = results.pose_landmarks.landmark
-    landmark_enum = mp.solutions.pose.PoseLandmark
 
     values: list[float] = []
     for name in LANDMARKS_NECESARIOS:
-        idx = landmark_enum[name].value
+        idx = mp_pose.PoseLandmark[name].value
         point = landmark_list[idx]
         values.extend((point.x, point.y, point.z))
 
