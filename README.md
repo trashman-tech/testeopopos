@@ -16,7 +16,7 @@ Este repositorio fue modernizado para Python **3.12+** con una arquitectura más
 
 ## Requisitos
 
-- Python 3.12+
+- Python 3.10+ (compatible con 3.12+)
 - Webcam funcional
 - Modelo entrenado (`Model_v3.keras` por defecto)
 
@@ -37,13 +37,13 @@ cd testeopopos
 
 **Linux/macOS**
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 **Windows (PowerShell)**
 ```powershell
-py -3.12 -m venv .venv
+py -3.10 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
@@ -64,7 +64,15 @@ pip install -e .
 
 ## Ejecución
 
-### Opción A: CLI moderna (recomendada)
+> ⚠️ Importante: `python` sin argumentos solo abre el intérprete interactivo y **no ejecuta** la app.
+
+### Opción A: entrada rápida para local (recomendada)
+
+```bash
+python main.py --model Model_v3.keras --camera-index 0
+```
+
+### Opción B: CLI por módulo
 
 ```bash
 python -m posture_ai.cli --model Model_v3.keras --camera-index 0
@@ -76,7 +84,7 @@ Si instalaste con `pip install -e .`:
 posture-ai --model Model_v3.keras --camera-index 0
 ```
 
-### Opción B: Script legacy compatible
+### Opción C: Script legacy compatible
 
 ```bash
 python app_squat.py --model Model_v3.keras --camera-index 0
@@ -130,7 +138,7 @@ Parámetros:
 3. Crea y activa entorno virtual.
 4. Instala dependencias.
 5. Verifica que exista `Model_v3.keras` en la raíz (o usa `--model` con otra ruta).
-6. Ejecuta `python -m posture_ai.cli ...`.
+6. Ejecuta `python main.py --model Model_v3.keras --camera-index 0`.
 7. Presiona `q` para cerrar.
 
 ---
@@ -143,3 +151,21 @@ Parámetros:
 - Separar totalmente scripts legacy a carpeta `legacy/`.
 - Internacionalizar mensajes de feedback (ES/EN).
 
+
+
+## Solución de problemas (Windows)
+
+- Si escribes `python` y “no pasa nada”, en realidad entraste al REPL de Python.
+  - Sal con `exit()` o `Ctrl+Z` + Enter.
+  - Ejecuta un script completo, por ejemplo:
+
+```powershell
+python main.py --model Model_v3.keras --camera-index 0
+```
+
+- Si falla por cámara:
+  - Prueba `--camera-index 1` o `--camera-index 2`.
+  - Cierra otras apps que estén usando la webcam (Zoom/Teams/Navegador).
+
+- Si falla por modelo inexistente:
+  - Verifica que `Model_v3.keras` esté en la raíz del proyecto o pasa ruta explícita con `--model`.
