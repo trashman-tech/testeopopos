@@ -33,7 +33,15 @@ git clone <URL_DEL_REPO>
 cd testeopopos
 ```
 
-### 2) Crear entorno virtual
+### 2) Verificar versión de Python
+
+```powershell
+python --version
+```
+
+Debe ser **3.10, 3.11 o 3.12**. Si sale 3.13, instala Python 3.12 y úsalo explícitamente con `py -3.12`.
+
+### 3) Crear entorno virtual
 
 **Linux/macOS**
 ```bash
@@ -47,7 +55,7 @@ py -3.10 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 3) Instalar dependencias
+### 4) Instalar dependencias
 
 ```bash
 pip install --upgrade pip
@@ -187,3 +195,6 @@ pip install -U pip
 pip install -r requirements.txt
 python main.py --model Model_v3.keras --camera-index 0
 ```
+
+
+- Si ejecutas `python app.py` y falla, es normal: ese archivo no existe en esta versión. Usa `python main.py` o `python app_squat.py`.

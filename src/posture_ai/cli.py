@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from posture_ai.config import AppConfig
@@ -24,6 +25,15 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _validate_python_runtime() -> None:
+    major, minor = sys.version_info[:2]
+    if (major, minor) >= (3, 13):
+        raise RuntimeError(
+            "Python 3.13 no es compatible con la API clásica de MediaPipe usada por este proyecto. "
+            "Usa Python 3.10, 3.11 o 3.12 y reinstala dependencias."
+        )
+
+
 def main() -> None:
     args = build_parser().parse_args()
     config = AppConfig(
@@ -34,6 +44,7 @@ def main() -> None:
     )
 
     try:
+        _validate_python_runtime()
         from posture_ai.app import run_live_prediction
 
         run_live_prediction(config)
@@ -47,10 +58,11 @@ def main() -> None:
     except RuntimeError as exc:
         print(f"[ERROR] {exc}")
         print(
-            "Consejo: revisa el índice de cámara (0, 1, 2...) y permisos de webcam."
+            "Consejo: revisa versión de Python (3.10-3.12), índice de cámara (0, 1, 2...) "
+            "y permisos de webcam."
         )
         raise SystemExit(3) from exc
-    except Exception as exc:  # fallback útil para usuarios finales
+    except Exception as exc:
         print(f"[ERROR] Fallo inesperado: {exc}")
         raise SystemExit(1) from exc
 
