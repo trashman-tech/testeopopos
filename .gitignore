@@ -1,0 +1,7 @@
+# created by virtualenv automatically
+env/
+.DS_Store
+**/__pycache__
+.idea/
+atlas/
+*.mp4

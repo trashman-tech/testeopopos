@@ -1,0 +1,12 @@
+#opencv-python
+numpy
+mediapipe
+tensorflow
+keras
+torch
+matplotlib
+seaborn
+pycm
+pandas
+plotly
+pyttsx3
