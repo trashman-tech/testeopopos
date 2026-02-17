@@ -1,40 +1,15 @@
-# ============================================
-# ARCHIVO: app_squat.py
-# OBJETIVO: Aplicación web que analiza peso muerto en tiempo real con IA
-# TECNOLOGÍAS: Dash + Flask + MediaPipe + TensorFlow + OpenCV
-# ============================================
+"""Backward-compatible runner for live posture app."""
 
-import mediapipe as mp
-import SquatPosture as sp
-import cv2
-import tensorflow as tf
-import numpy as np
-import time
-import utils
-import os
+from pathlib import Path
+import sys
 
-# Inicialización de MediaPipe
-mp_drawing = mp.solutions.drawing_utils
-mp_pose = mp.solutions.pose
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
-# Carpeta donde están los videos
-VIDEO_DIR = "./data_processing/videos_recortados"
-
-# Recorre todos los archivos de la carpeta
-video_files = [f for f in os.listdir(VIDEO_DIR) if f.endswith(".mp4")]
-
-# Cargar modelo multietiqueta entrenado
-model = tf.keras.models.load_model("Model_v3.keras")
-
-pose = mp_pose.Pose(min_detection_confidence=0.5,
-                      min_tracking_confidence=0.5)
-# === PROCESAMIENTO DE VIDEO ===
-
-cap = cv2.VideoCapture(1) 
-
-sp.show_prediction(cap, pose, model)
-
-cap.release()
-cv2.destroyAllWindows()
+from posture_ai.cli import main  # noqa: E402
 
 
+if __name__ == "__main__":
+    main()

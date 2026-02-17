@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "posture-ai"
+version = "0.1.0"
+description = "Real-time exercise posture feedback using MediaPipe and TensorFlow"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Posture Team"}]
+dependencies = [
+  "mediapipe>=0.10.14",
+  "numpy>=1.26,<3.0",
+  "opencv-python>=4.10.0",
+  "pandas>=2.2.0",
+  "pyttsx3>=2.98",
+  "tensorflow>=2.17.0"
+]
+
+[project.scripts]
+posture-ai = "posture_ai.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
