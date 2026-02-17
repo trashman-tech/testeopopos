@@ -16,7 +16,7 @@ Este repositorio fue modernizado para Python **3.10+** con una arquitectura más
 
 ## Requisitos
 
-- Python 3.10+ (compatible con 3.12+)
+- Python 3.10-3.12 (Python 3.13 no soportado por esta app actualmente)
 - Webcam funcional
 - Modelo entrenado (`Model_v3.keras` por defecto)
 
@@ -173,6 +173,17 @@ python main.py --model Model_v3.keras --camera-index 0
 
 
 - Si aparece `AttributeError: module "mediapipe" has no attribute "solutions"`:
-  - El proyecto ya incluye compatibilidad para layouts nuevos de MediaPipe.
-  - Asegúrate de tener la versión actual: `pip install --upgrade mediapipe`
-  - Luego ejecuta nuevamente `python main.py --model Model_v3.keras --camera-index 0`.
+  - Tu entorno de Python probablemente está en una versión no soportada por la API clásica de MediaPipe (ej: 3.13).
+  - Solución recomendada: usar Python 3.10-3.12 en un entorno virtual nuevo e instalar nuevamente requisitos.
+
+- Si aparece `[ERROR] Fallo inesperado: No module named 'mediapipe.python'` o cualquier error indicando que no existe `mediapipe.solutions`:
+  - Estás en una variante de MediaPipe/Python no compatible con la API clásica de Pose.
+  - Usa Python 3.12 (o 3.10/3.11), crea un venv nuevo y reinstala dependencias:
+
+```powershell
+py -3.12 -m venv .venv312
+.\.venv312\Scripts\Activate.ps1
+pip install -U pip
+pip install -r requirements.txt
+python main.py --model Model_v3.keras --camera-index 0
+```
